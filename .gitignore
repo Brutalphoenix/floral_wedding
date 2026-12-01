@@ -1,0 +1,19 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Vercel & local environment
+.vercel/
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Raw source archive (all used assets are in public/images/)
+stitch_floral_garden_wedding_invitation.zip

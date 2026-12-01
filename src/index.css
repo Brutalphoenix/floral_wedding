@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #F5DDE2;
+  --color-dusty-rose: #C98291;
+  --color-rose-deep: #844F5D;
+  --color-rose-ink: #522432;
+  --color-lavender: #E5DDF2;
+  --color-ivory: #FFF9F3;
+  --color-ivory-surface: #FBF9F5;
+  --color-peach: #F6D5C1;
+  --color-sage: #A7B59A;
+  --color-sage-deep: #51634D;
+  --color-gold: #C6A46A;
+  --color-gold-deep: #735C00;
+  --color-espresso: #2E2728;
+  --color-espresso-muted: #514346;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif-italic: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: #FFF9F3;
+    color: #2E2728;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Handmade Cotton-Rag & Watercolor Paper Grain Texture */
+@layer components {
+  .paper-texture::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.34;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='1 0 0 0 0.98  0 1 0 0 0.94  0 0 1 0 0.90  0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+    z-index: 1;
+  }
+
+  .watercolor-blend {
+    mix-blend-mode: normal;
+  }
+
+  .watercolor-blend-garland {
+    mix-blend-mode: normal;
+  }
+}
+
+/* Soft Editorial Frosted Vellum Surface (from Stitch DESIGN.md) */
+.vellum-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 249, 243, 0.88) 0%,
+    rgba(251, 249, 245, 0.78) 60%,
+    rgba(245, 221, 226, 0.38) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(198, 164, 106, 0.32);
+  box-shadow: 0 12px 36px -8px rgba(141, 115, 122, 0.14);
+}
+
+.vellum-card-lavender {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 249, 243, 0.9) 0%,
+    rgba(229, 221, 242, 0.45) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 130, 145, 0.28);
+  box-shadow: 0 12px 36px -8px rgba(132, 79, 93, 0.12);
+}
+
+.vellum-card-peach {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 249, 243, 0.92) 0%,
+    rgba(246, 213, 193, 0.42) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(198, 164, 106, 0.32);
+  box-shadow: 0 12px 36px -8px rgba(141, 115, 122, 0.12);
+}
+
+/* Watercolor Wash Ambient Backgrounds */
+.bg-hero-floral {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(245, 221, 226, 0.72) 0%, transparent 48%),
+    radial-gradient(circle at 88% 15%, rgba(229, 221, 242, 0.52) 0%, transparent 42%),
+    radial-gradient(circle at 80% 85%, rgba(246, 213, 193, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 18% 82%, rgba(167, 181, 154, 0.25) 0%, transparent 40%),
+    linear-gradient(168deg, #F5DDE2 0%, #FCEFF1 38%, #FFF9F3 100%);
+}
+
+.bg-story-floral {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(245, 221, 226, 0.48) 0%, transparent 44%),
+    radial-gradient(circle at 10% 75%, rgba(167, 181, 154, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 50% 50%, rgba(246, 213, 193, 0.25) 0%, transparent 60%),
+    linear-gradient(180deg, #FFF9F3 0%, #FDF4EB 55%, #FAF1EA 100%);
+}
+
+.bg-events-floral {
+  background:
+    radial-gradient(circle at 16% 12%, rgba(229, 221, 242, 0.75) 0%, transparent 46%),
+    radial-gradient(circle at 86% 35%, rgba(245, 221, 226, 0.65) 0%, transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(246, 213, 193, 0.42) 0%, transparent 48%),
+    linear-gradient(160deg, #EDE6F6 0%, #F5DDE2 52%, #FFF9F3 100%);
+}
+
+.bg-countdown-floral {
+  background:
+    radial-gradient(circle at 22% 28%, rgba(201, 130, 145, 0.36) 0%, transparent 48%),
+    radial-gradient(circle at 82% 72%, rgba(246, 213, 193, 0.62) 0%, transparent 48%),
+    radial-gradient(circle at 50% 10%, rgba(229, 221, 242, 0.45) 0%, transparent 45%),
+    linear-gradient(145deg, #F2CFD6 0%, #F5DDE2 45%, #F8E5DA 100%);
+}
+
+.bg-gallery-floral {
+  background:
+    radial-gradient(circle at 12% 22%, rgba(245, 221, 226, 0.46) 0%, transparent 42%),
+    radial-gradient(circle at 88% 25%, rgba(167, 181, 154, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 82% 86%, rgba(229, 221, 242, 0.44) 0%, transparent 44%),
+    linear-gradient(180deg, #FFF9F3 0%, #FBF5EE 50%, #F9EFE9 100%);
+}
+
+.bg-venue-floral {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(246, 213, 193, 0.7) 0%, transparent 46%),
+    radial-gradient(circle at 85% 30%, rgba(167, 181, 154, 0.28) 0%, transparent 44%),
+    radial-gradient(circle at 25% 88%, rgba(245, 221, 226, 0.45) 0%, transparent 45%),
+    linear-gradient(165deg, #F9E3D4 0%, #FCEEE4 48%, #FFF9F3 100%);
+}
+
+.bg-rsvp-floral {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(245, 221, 226, 0.78) 0%, transparent 48%),
+    radial-gradient(circle at 84% 75%, rgba(229, 221, 242, 0.54) 0%, transparent 46%),
+    radial-gradient(circle at 50% 50%, rgba(246, 213, 193, 0.32) 0%, transparent 55%),
+    linear-gradient(160deg, #F5DDE2 0%, #FAECEF 48%, #FFF9F3 100%);
+}
+
+.bg-footer-floral {
+  background:
+    radial-gradient(circle at 15% 25%, rgba(201, 130, 145, 0.42) 0%, transparent 48%),
+    radial-gradient(circle at 85% 30%, rgba(229, 221, 242, 0.75) 0%, transparent 48%),
+    linear-gradient(155deg, #E8CBD3 0%, #E5DDF2 55%, #F5DDE2 100%);
+}
+
+/* Gentle Falling Flowers & Petals Animation */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg) scale(0.92);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--petal-opacity, 0.72);
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 34px), 50vh, 0) rotate(175deg) scale(1);
+    opacity: var(--petal-opacity, 0.72);
+  }
+  92% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 34px) * -0.65), 108vh, 0) rotate(350deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes petalSway {
+  0%,
+  100% {
+    margin-left: 0px;
+  }
+  50% {
+    margin-left: 16px;
+  }
+}
+
+@keyframes floatBotanical {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.4deg);
+  }
+}
+
+@keyframes pulseHalo {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.78;
+  }
+}
+
+.animate-petal-fall {
+  animation:
+    petalFall var(--fall-duration, 13s) linear var(--fall-delay, 0s) infinite,
+    petalSway var(--sway-duration, 4.5s) ease-in-out var(--fall-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-botanical {
+  animation: floatBotanical 7s ease-in-out infinite;
+}
+
+.animate-pulse-halo {
+  animation: pulseHalo 4.2s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-petal-fall,
+  .animate-float-botanical,
+  .animate-pulse-halo,
+  .animate-bounce,
+  .animate-pulse {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
